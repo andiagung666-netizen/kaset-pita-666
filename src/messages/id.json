@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "title": "Kaset Pita 666 — Toko Kaset Pita Bekas, Vintage & Kolektibel",
+    "description": "Platform e-commerce kaset pita bekas, rilisan Indonesia, edisi langka, dan koleksi analog pilihan dengan penilaian kondisi transparan."
+  },
+  "announcement": {
+    "text": "Rilisan kaset pita Indonesia & internasional terbaru hadir setiap minggu • Pengiriman terlacak ke seluruh Indonesia & mancanegara"
+  },
+  "nav": {
+    "home": "Beranda",
+    "shop": "Belanja",
+    "genres": "Genre",
+    "newArrivals": "Rilisan Baru",
+    "rareFinds": "Koleksi Langka",
+    "editorial": "Editorial",
+    "about": "Tentang Kami",
+    "search": "Cari",
+    "account": "Akun",
+    "cart": "Keranjang",
+    "allCassettes": "Semua Kaset",
+    "indonesianPressings": "Rilisan Indonesia",
+    "internationalCollection": "Koleksi Internasional",
+    "menu": "Menu",
+    "close": "Tutup",
+    "language": "Bahasa",
+    "currency": "Mata Uang"
+  },
+  "hero": {
+    "eyebrow": "TOKO KASET PITA ANALOG • INDONESIA & INTERNASIONAL",
+    "headlineLine1": "KEEP THE",
+    "headlineLine2": "MUSIC ALIVE.",
+    "supporting": "Temukan suara vintage, kaset pita langka, dan koleksi musik tak lekang waktu — dinilai jujur secara fisik dan uji putar.",
+    "ctaPrimary": "BELANJA KASET",
+    "ctaSecondary": "JELAJAHI KOLEKSI",
+    "editorialCardCaption": "Foto Kaset Aktual • Pratinjau Katalog Phase 1"
+  },
+  "genres": {
+    "title": "JELAJAHI BERDASARKAN GENRE",
+    "viewAll": "LIHAT SEMUA GENRE",
+    "showAll": "Tampilkan 11 Genre",
+    "showLess": "Tampilkan 6 Utama",
+    "cassettesLabel": "Kaset"
+  },
+  "catalog": {
+    "featuredTitle": "RILISAN PILIHAN",
+    "featuredCta": "LIHAT SEMUA RILISAN",
+    "newArrivalsTitle": "BARU MASUK",
+    "newArrivalsCta": "LIHAT RILISAN BARU",
+    "rareFindsTitle": "KOLEKSI LANGKA",
+    "rareFindsCta": "JELAJAHI KOLEKSI LANGKA",
+    "previewBanner": "Pratinjau Katalog Phase 1 menggunakan foto kaset aktual. Stok langsung, checkout, dan database terhubung pada Phase 2–4.",
+    "addToCart": "TAMBAH KE KERANJANG",
+    "addedToCart": "DITAMBAHKAN",
+    "inspectCondition": "Detail Kondisi",
+    "unitLeft": "{count} Unit Tersedia",
+    "shell": "Cangkang",
+    "tape": "Pita",
+    "jcard": "J-Card",
+    "case": "Kotak",
+    "playback": "Uji Putar",
+    "playbackStatus": {
+      "tested_working": "Diuji Berfungsi Normal",
+      "tested_with_issues": "Diuji Ada Catatan",
+      "not_tested": "Belum Diuji"
+    },
+    "defects": "Catatan Fisik",
+    "basePriceNote": "Harga dasar IDR ({idrPrice})"
+  },
+  "editorial": {
+    "eyebrow": "THE LISTENING ROOM",
+    "title": "MENDENGARKAN LEBIH DEKAT",
+    "description": "Kisah musisi, sejarah rilisan kaset Indonesia, panduan merawat pita magnetik, dan rekomendasi kurasi untuk menjaga kultur analog tetap hidup.",
+    "cta": "BACA EDITORIAL",
+    "articles": [
+      {
+        "slug": "sejarah-rilisan-kaset-indonesia-era-90an",
+        "tag": "ARSIP RILISAN",
+        "title": "Mengenal Rilisan Resmi Indonesia: Dari King's Ind hingga Musica",
+        "excerpt": "Mengapa stempel 'Hanya untuk dijual di Indonesia' pada kaset 90-an kini diburu kolektor lintas negara."
+      },
+      {
+        "slug": "panduan-membaca-grade-kaset-bekas",
+        "tag": "PANDUAN KOLEKTOR",
+        "title": "Memahami 4 Komponen Kondisi Kaset: Shell, Pita, J-Card, dan Case",
+        "excerpt": "Alasan mengapa casing retak tidak selalu berarti kualitas audio pita buruk — dan cara kami menilainya secara jujur."
+      },
+      {
+        "slug": "merawat-pita-kaset-di-iklim-tropis",
+        "tag": "PERAWATAN ANALOG",
+        "title": "Menjaga Pita Kaset Bebas Jamur di Iklim Lembap Indonesia",
+        "excerpt": "Langkah praktis penyimpanan suhu ruang, rewinding berkala, dan membersihkan roller pemutar analog."
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "key": "packed",
+        "title": "DIKEMAS AMAN",
+        "description": "Bubble wrap berlapis & dus pelindung khusus kaset."
+      },
+      {
+        "key": "authentic",
+        "title": "FOTO PRODUK ASLI",
+        "description": "Foto barang aktual dengan laporan cacat transparan."
+      },
+      {
+        "key": "shipping",
+        "title": "KIRIM INTERNASIONAL",
+        "description": "Pengiriman dari Indonesia ke berbagai negara dengan resi."
+      },
+      {
+        "key": "payment",
+        "title": "TRANSAKSI AMAN",
+        "description": "Reservasi stok 15 menit & gateway terverifikasi."
+      },
+      {
+        "key": "musicFirst",
+        "title": "DIKURASI PECINTA MUSIK",
+        "description": "Uji putar & kurasi rilisan vintage terpercaya."
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "TETAP TERHUBUNG",
+    "description": "Dapatkan info stok kaset langka terbaru, rilisan Indonesia, dan catatan Listening Room langsung ke email Anda.",
+    "placeholder": "Masukkan alamat email Anda",
+    "cta": "LANGGANAN",
+    "success": "Terima kasih! Email Anda tercatat pada pratinjau newsletter Phase 1 (sinkronisasi database aktif pada Phase 5).",
+    "invalidEmail": "Masukkan alamat email yang valid."
+  },
+  "footer": {
+    "shopHeading": "BELANJA",
+    "helpHeading": "BANTUAN",
+    "aboutHeading": "TENTANG",
+    "links": {
+      "allCassettes": "Semua Kaset",
+      "newArrivals": "Rilisan Baru",
+      "rareFinds": "Koleksi Langka",
+      "genres": "Jelajahi Genre",
+      "indonesianPressings": "Rilisan Indonesia",
+      "shippingPolicy": "Kebijakan Pengiriman",
+      "returnPolicy": "Kebijakan Pengembalian",
+      "orderTracking": "Lacak Pesanan",
+      "contact": "Hubungi Kami",
+      "ourStory": "Cerita Kami",
+      "listeningRoom": "The Listening Room",
+      "gradingGuide": "Panduan Grading",
+      "privacyPolicy": "Kebijakan Privasi",
+      "terms": "Syarat & Ketentuan"
+    },
+    "copyright": "© 2026 Kaset Pita 666. Seluruh hak cipta dilindungi.",
+    "currencyNote": "Harga dasar IDR • Pengiriman dari Indonesia"
+  },
+  "cart": {
+    "title": "KERANJANG ANDA",
+    "emptyTitle": "Keranjang Anda masih kosong",
+    "emptyDescription": "Tambahkan kaset pilihan Anda untuk melihat estimasi subtotal dan pengiriman.",
+    "remove": "Hapus",
+    "subtotal": "Subtotal",
+    "shippingNote": "Ongkos kirim dihitung saat checkout berdasarkan negara tujuan & zona pengiriman.",
+    "reservationNote": "Stok unit unik akan direservasi selama 15 menit saat memulai checkout.",
+    "checkoutPreview": "Lanjut ke Pratinjau Checkout",
+    "phaseNotice": "Checkout & pembayaran gateway aktif di Phase 4."
+  },
+  "search": {
+    "title": "Cari Katalog Kaset",
+    "placeholder": "Cari judul album, artis, SKU, label, atau genre...",
+    "noResults": "Tidak ditemukan kaset yang cocok dengan kata kunci tersebut.",
+    "resultsCount": "{count} kaset ditemukan"
+  },
+  "pages": {
+    "comingSoonBadge": "PRATINJAU PHASE 1",
+    "backHome": "Kembali ke Beranda",
+    "shopTitle": "Katalog Kaset Pita 666",
+    "shopDescription": "Telusuri koleksi kaset bekas dengan penilaian 4 komponen fisik dan status uji putar.",
+    "genresTitle": "Daftar Genre Kaset",
+    "genresDescription": "Semua 11 genre awal yang dikurasi di Kaset Pita 666.",
+    "newArrivalsTitle": "Rilisan Baru Masuk",
+    "newArrivalsDescription": "Kaset pita terbaru yang telah melalui pemeriksaan fisik dan uji putar.",
+    "rareFindsTitle": "Koleksi Langka & Rilisan Indonesia",
+    "rareFindsDescription": "Rilisan klasik, cetakan terbatas Indonesia, dan edisi kolektor.",
+    "editorialTitle": "The Listening Room — Editorial",
+    "editorialDescription": "Arsip cerita musik analog, sejarah rilisan kaset, dan panduan perawatan.",
+    "aboutTitle": "Tentang Kaset Pita 666",
+    "aboutDescription": "Didirikan untuk menjaga budaya musik analog tetap hidup melalui penjualan kaset pita bekas yang jujur, terukur, dan melayani kolektor Indonesia hingga mancanegara.",
+    "contactTitle": "Hubungi Kaset Pita 666",
+    "contactDescription": "Pertanyaan kondisi kaset, permintaan foto detail, atau pengiriman internasional.",
+    "authTitle": "Akun Pelanggan",
+    "authDescription": "Autentikasi Supabase Auth, profil pelanggan, buku alamat, dan riwayat pesanan akan diaktifkan pada Phase 3.",
+    "checkoutTitle": "Checkout & Reservasi Stok",
+    "checkoutDescription": "Reservasi stok 15 menit, perhitungan zona pengiriman internasional, dan adaptor payment gateway akan diaktifkan pada Phase 4."
+  }
+}

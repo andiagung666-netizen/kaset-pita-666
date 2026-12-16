@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "title": "Kaset Pita 666 — Vintage, Secondhand & Collectible Cassette Store",
+    "description": "International secondhand cassette e-commerce platform featuring Indonesian pressings, rare finds, and transparent 4-part condition grading."
+  },
+  "announcement": {
+    "text": "Weekly Indonesian & international cassette drops • Tracked shipping from Indonesia worldwide"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "genres": "Genres",
+    "newArrivals": "New Arrivals",
+    "rareFinds": "Rare Finds",
+    "editorial": "Editorial",
+    "about": "About",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "allCassettes": "All Cassettes",
+    "indonesianPressings": "Indonesian Pressings",
+    "internationalCollection": "International Collection",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "currency": "Currency"
+  },
+  "hero": {
+    "eyebrow": "ANALOG CASSETTE STORE • INDONESIA & WORLDWIDE",
+    "headlineLine1": "KEEP THE",
+    "headlineLine2": "MUSIC ALIVE.",
+    "supporting": "Discover vintage sounds, rare cassette tapes, and timeless music collections — graded transparently for shell, tape, J-card, and playback.",
+    "ctaPrimary": "SHOP CASSETTES",
+    "ctaSecondary": "EXPLORE COLLECTION",
+    "editorialCardCaption": "Actual Cassette Photos • Phase 1 Catalog Preview"
+  },
+  "genres": {
+    "title": "SHOP BY GENRE",
+    "viewAll": "VIEW ALL GENRES",
+    "showAll": "Show All 11 Genres",
+    "showLess": "Show Top 6 Genres",
+    "cassettesLabel": "Cassettes"
+  },
+  "catalog": {
+    "featuredTitle": "FEATURED RELEASES",
+    "featuredCta": "VIEW ALL RELEASES",
+    "newArrivalsTitle": "NEW ARRIVALS",
+    "newArrivalsCta": "SHOP NEW ARRIVALS",
+    "rareFindsTitle": "RARE FINDS",
+    "rareFindsCta": "EXPLORE RARE FINDS",
+    "previewBanner": "Phase 1 Catalog Preview featuring actual uploaded cassette photography. Live inventory, database sync, and checkout arrive in Phases 2–4.",
+    "addToCart": "ADD TO CART",
+    "addedToCart": "ADDED",
+    "inspectCondition": "Inspect Condition",
+    "unitLeft": "{count} Unit Left",
+    "shell": "Shell",
+    "tape": "Tape",
+    "jcard": "J-Card",
+    "case": "Case",
+    "playback": "Playback",
+    "playbackStatus": {
+      "tested_working": "Tested Working",
+      "tested_with_issues": "Tested with Issues",
+      "not_tested": "Not Tested"
+    },
+    "defects": "Physical Notes",
+    "basePriceNote": "Base price IDR ({idrPrice})"
+  },
+  "editorial": {
+    "eyebrow": "THE LISTENING ROOM",
+    "title": "A CLOSER LISTEN",
+    "description": "Artist stories, Indonesian cassette pressing history, magnetic tape care guides, and curated recommendations keeping analog cassette culture alive.",
+    "cta": "READ THE EDITORIAL",
+    "articles": [
+      {
+        "slug": "indonesian-official-cassette-pressings-90s",
+        "tag": "PRESSING ARCHIVE",
+        "title": "Understanding Indonesian Official Pressings: King's Ind to Musica",
+        "excerpt": "Why 'Hanya untuk dijual di Indonesia' stamps on 1990s cassettes are sought after by collectors worldwide."
+      },
+      {
+        "slug": "how-we-grade-secondhand-cassettes",
+        "tag": "COLLECTOR GUIDE",
+        "title": "Our 4-Part Condition Standard: Shell, Tape, J-Card, and Case",
+        "excerpt": "Why a scratched outer jewel case doesn't always reflect magnetic tape fidelity — and how we document every flaw."
+      },
+      {
+        "slug": "caring-for-cassettes-in-humid-climates",
+        "tag": "ANALOG CARE",
+        "title": "Protecting Analog Tape from Humidity and Storage Wear",
+        "excerpt": "Practical temperature tips, periodic rewinding, and deck pinch-roller maintenance for vintage cassettes."
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "key": "packed",
+        "title": "CAREFULLY PACKED",
+        "description": "Multi-layer bubble wrap and rigid cassette mailers."
+      },
+      {
+        "key": "authentic",
+        "title": "AUTHENTIC PHOTOS",
+        "description": "Real photos of the exact unit with honest defect notes."
+      },
+      {
+        "key": "shipping",
+        "title": "INTERNATIONAL SHIPPING",
+        "description": "Tracked dispatch from Indonesia to confirmed zones."
+      },
+      {
+        "key": "payment",
+        "title": "SECURE PAYMENT",
+        "description": "15-minute stock reservation and verified gateway adapters."
+      },
+      {
+        "key": "musicFirst",
+        "title": "MUSIC-FOCUSED SERVICE",
+        "description": "Curated and playback-checked by analog collectors."
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "STAY IN THE GROOVE",
+    "description": "Get new cassette drops, rare Indonesian pressings, and Listening Room stories straight to your inbox.",
+    "placeholder": "Enter your email address",
+    "cta": "SUBSCRIBE",
+    "success": "Thanks! Your email was captured in the Phase 1 preview (database persistence activates in Phase 5).",
+    "invalidEmail": "Please enter a valid email address."
+  },
+  "footer": {
+    "shopHeading": "SHOP",
+    "helpHeading": "HELP",
+    "aboutHeading": "ABOUT",
+    "links": {
+      "allCassettes": "All Cassettes",
+      "newArrivals": "New Arrivals",
+      "rareFinds": "Rare Finds",
+      "genres": "Shop by Genre",
+      "indonesianPressings": "Indonesian Pressings",
+      "shippingPolicy": "Shipping Policy",
+      "returnPolicy": "Return Policy",
+      "orderTracking": "Order Tracking",
+      "contact": "Contact Us",
+      "ourStory": "Our Story",
+      "listeningRoom": "The Listening Room",
+      "gradingGuide": "Condition Grading Guide",
+      "privacyPolicy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "copyright": "© 2026 Kaset Pita 666. All rights reserved.",
+    "currencyNote": "Base currency IDR • Shipping from Indonesia"
+  },
+  "cart": {
+    "title": "YOUR CART",
+    "emptyTitle": "Your cart is currently empty",
+    "emptyDescription": "Add cassettes from the showcase to preview subtotal and currency display.",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "shippingNote": "Shipping rates are calculated at checkout by destination country and zone.",
+    "reservationNote": "Unique secondhand units are reserved for 15 minutes once checkout begins.",
+    "checkoutPreview": "Proceed to Checkout Preview",
+    "phaseNotice": "Live checkout & payment gateway sessions activate in Phase 4."
+  },
+  "search": {
+    "title": "Search Cassette Catalog",
+    "placeholder": "Search album title, artist, SKU, label, or genre...",
+    "noResults": "No cassettes matched your search query.",
+    "resultsCount": "{count} cassettes found"
+  },
+  "pages": {
+    "comingSoonBadge": "PHASE 1 PREVIEW",
+    "backHome": "Back to Home",
+    "shopTitle": "Kaset Pita 666 Catalog",
+    "shopDescription": "Browse secondhand cassettes with transparent 4-part condition grading and playback verification.",
+    "genresTitle": "Cassette Genres",
+    "genresDescription": "All 11 initial genres curated at Kaset Pita 666.",
+    "newArrivalsTitle": "New Arrivals",
+    "newArrivalsDescription": "Latest cassettes inspected, graded, and added to our catalog.",
+    "rareFindsTitle": "Rare Finds & Indonesian Pressings",
+    "rareFindsDescription": "Collectible pressings, Indonesian market editions, and vintage rarities.",
+    "editorialTitle": "The Listening Room — Editorial",
+    "editorialDescription": "Stories, Indonesian pressing history, and analog tape care guides.",
+    "aboutTitle": "About Kaset Pita 666",
+    "aboutDescription": "Built to keep analog cassette culture alive through transparent condition grading, authentic photography, and reliable worldwide shipping from Indonesia.",
+    "contactTitle": "Contact Kaset Pita 666",
+    "contactDescription": "Questions about tape condition, extra photos, or international shipping zones.",
+    "authTitle": "Customer Account",
+    "authDescription": "Supabase Auth, customer profiles, saved addresses, and order history will be activated in Phase 3.",
+    "checkoutTitle": "Checkout & Stock Reservation",
+    "checkoutDescription": "15-minute inventory reservation, international shipping zones, and payment gateway adapters will be activated in Phase 4."
+  }
+}
