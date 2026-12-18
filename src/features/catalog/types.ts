@@ -20,6 +20,14 @@ export interface CassetteCondition {
   physicalDefectsEn: string;
 }
 
+export interface ProductTrack {
+  side: "A" | "B";
+  trackNumber: number;
+  title: string;
+  duration?: string;
+  previewAudioUrl?: string;
+}
+
 export interface ProductCardItem {
   id: string;
   sku: string;
@@ -40,5 +48,7 @@ export interface ProductCardItem {
   isRareFind: boolean;
   imagePath: string;
   imageAlt: string;
+  previewAudioUrl?: string;
   condition: CassetteCondition;
+  tracks?: ProductTrack[];
 }

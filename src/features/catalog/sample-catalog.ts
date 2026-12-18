@@ -24,6 +24,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: true,
     imagePath: "/images/cassettes/nirvana-in-utero.jpg",
     imageAlt: "Nirvana - In Utero Indonesian edition secondhand cassette tape",
+    previewAudioUrl: "/audio/samples/nirvana-in-utero.wav",
     condition: {
       cassetteGrade: "VG+",
       tapeGrade: "VG+",
@@ -35,6 +36,20 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
       physicalDefectsId: "Casing bening memiliki goresan halus pemakaian normal.",
       physicalDefectsEn: "Clear outer jewel case shows light surface wear.",
     },
+    tracks: [
+      { side: "A", trackNumber: 1, title: "Serve the Servants", duration: "03:36" },
+      { side: "A", trackNumber: 2, title: "Scentless Apprentice", duration: "03:48" },
+      { side: "A", trackNumber: 3, title: "Heart-Shaped Box", duration: "04:41" },
+      { side: "A", trackNumber: 4, title: "Rape Me", duration: "02:50" },
+      { side: "A", trackNumber: 5, title: "Frances Farmer Will Have Her Revenge on Seattle", duration: "04:09" },
+      { side: "A", trackNumber: 6, title: "Dumb", duration: "02:32" },
+      { side: "B", trackNumber: 1, title: "Very Ape", duration: "01:56" },
+      { side: "B", trackNumber: 2, title: "Milk It", duration: "03:55" },
+      { side: "B", trackNumber: 3, title: "Pennyroyal Tea", duration: "03:37" },
+      { side: "B", trackNumber: 4, title: "Radio Friendly Unit Shifter", duration: "04:51" },
+      { side: "B", trackNumber: 5, title: "tourette's", duration: "01:35" },
+      { side: "B", trackNumber: 6, title: "All Apologies", duration: "03:51" },
+    ],
   },
   {
     id: "kp666-002",
@@ -55,6 +70,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: true,
     imagePath: "/images/cassettes/black-sabbath-the-eternal-idol.jpg",
     imageAlt: "Black Sabbath - The Eternal Idol Vertigo King's Ind cassette",
+    previewAudioUrl: "/audio/samples/black-sabbath-the-eternal-idol.wav",
     condition: {
       cassetteGrade: "VG+",
       tapeGrade: "VG+",
@@ -66,6 +82,17 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
       physicalDefectsId: "J-card terawat baik; sedikit goresan tipis di casing.",
       physicalDefectsEn: "Clean J-card artwork; minor scuffing on outer case.",
     },
+    tracks: [
+      { side: "A", trackNumber: 1, title: "The Shining", duration: "05:59" },
+      { side: "A", trackNumber: 2, title: "Ancient Warrior", duration: "05:34" },
+      { side: "A", trackNumber: 3, title: "Hard Life to Love", duration: "05:00" },
+      { side: "A", trackNumber: 4, title: "Glory Ride", duration: "04:48" },
+      { side: "B", trackNumber: 1, title: "Born to Lose", duration: "03:43" },
+      { side: "B", trackNumber: 2, title: "Nightmare", duration: "05:17" },
+      { side: "B", trackNumber: 3, title: "Scarlet Pimpernel", duration: "02:07" },
+      { side: "B", trackNumber: 4, title: "Lost Forever", duration: "04:00" },
+      { side: "B", trackNumber: 5, title: "Eternal Idol", duration: "06:35" },
+    ],
   },
   {
     id: "kp666-003",
@@ -86,6 +113,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: true,
     imagePath: "/images/cassettes/iwan-fals-1910.jpg",
     imageAlt: "Iwan Fals - 1910 Musica Studio's vintage cassette tape",
+    previewAudioUrl: "/audio/samples/sample-track-2.mp3",
     condition: {
       cassetteGrade: "VG",
       tapeGrade: "VG+",
@@ -97,6 +125,16 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
       physicalDefectsId: "Label cukai asli masih menempel pada sampul depan.",
       physicalDefectsEn: "Original tax/excise sticker preserved on front sleeve.",
     },
+    tracks: [
+      { side: "A", trackNumber: 1, title: "Buku Ini Aku Pinjam", duration: "04:22" },
+      { side: "A", trackNumber: 2, title: "Ada Lagi Yang Mati", duration: "04:15" },
+      { side: "A", trackNumber: 3, title: "Ibu", duration: "03:05" },
+      { side: "A", trackNumber: 4, title: "Pesawat Tempurku", duration: "04:30" },
+      { side: "B", trackNumber: 1, title: "1910", duration: "04:02" },
+      { side: "B", trackNumber: 2, title: "Nak", duration: "03:54" },
+      { side: "B", trackNumber: 3, title: "Semoga Kau Di Neraka", duration: "04:10" },
+      { side: "B", trackNumber: 4, title: "Engkau Tetap Sahabatku", duration: "04:08" },
+    ],
   },
   {
     id: "kp666-004",
@@ -117,6 +155,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: false,
     imagePath: "/images/cassettes/sheila-on-7-berlayar.jpg",
     imageAlt: "Sheila On 7 - Berlayar Indonesian cassette tape",
+    previewAudioUrl: "/audio/samples/sample-track-1.mp3",
     condition: {
       cassetteGrade: "NM",
       tapeGrade: "NM",
@@ -128,6 +167,16 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
       physicalDefectsId: "Bekas penyimpanan ringan di bagian tepi casing.",
       physicalDefectsEn: "Minimal shelf wear along case edges.",
     },
+    tracks: [
+      { side: "A", trackNumber: 1, title: "Have Fun", duration: "03:45" },
+      { side: "A", trackNumber: 2, title: "Pasti Kubisa", duration: "03:58" },
+      { side: "A", trackNumber: 3, title: "Hujan Turun", duration: "04:12" },
+      { side: "A", trackNumber: 4, title: "Hari Bersamanya", duration: "03:52" },
+      { side: "B", trackNumber: 1, title: "Berlayar Denganku", duration: "04:05" },
+      { side: "B", trackNumber: 2, title: "Kamulah Satu-Satunya", duration: "03:48" },
+      { side: "B", trackNumber: 3, title: "On The Phone", duration: "03:30" },
+      { side: "B", trackNumber: 4, title: "Perfect", duration: "03:55" },
+    ],
   },
   {
     id: "kp666-005",
@@ -148,6 +197,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: true,
     imagePath: "/images/cassettes/roxx-self-titled.jpg",
     imageAlt: "ROXX self-titled black cover cassette tape",
+    previewAudioUrl: "/audio/samples/roxx-self-titled.wav",
     condition: {
       cassetteGrade: "VG+",
       tapeGrade: "VG+",
@@ -179,6 +229,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: false,
     imagePath: "/images/cassettes/andy-liany-misteri.jpg",
     imageAlt: "Andy Liany - Misteri Atlantic Records cassette tape",
+    previewAudioUrl: "/audio/samples/andy-liany-misteri.wav",
     condition: {
       cassetteGrade: "VG",
       tapeGrade: "VG+",
@@ -210,6 +261,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: false,
     imagePath: "/images/cassettes/d12-devils-night.jpg",
     imageAlt: "D12 - Devil's Night explicit edition cassette tape",
+    previewAudioUrl: "/audio/samples/d12-devils-night.wav",
     condition: {
       cassetteGrade: "VG+",
       tapeGrade: "VG+",
@@ -241,6 +293,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: false,
     imagePath: "/images/cassettes/carpenters-a-song-for-you.jpg",
     imageAlt: "Carpenters - A Song For You Team Golden Series cassette",
+    previewAudioUrl: "/audio/samples/carpenters-a-song-for-you.wav",
     condition: {
       cassetteGrade: "VG+",
       tapeGrade: "VG",
@@ -272,6 +325,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: true,
     imagePath: "/images/cassettes/yngwie-malmsteen-i-cant-wait.jpg",
     imageAlt: "Yngwie Malmsteen - I Can't Wait Indonesian pressing cassette",
+    previewAudioUrl: "/audio/samples/yngwie-malmsteen-i-cant-wait.wav",
     condition: {
       cassetteGrade: "VG+",
       tapeGrade: "VG+",
@@ -303,6 +357,7 @@ export const SAMPLE_CASSETTES: ProductCardItem[] = [
     isRareFind: true,
     imagePath: "/images/cassettes/samson-refugee.jpg",
     imageAlt: "Samson - Refugee vintage rock cassette tape",
+    previewAudioUrl: "/audio/samples/samson-refugee.wav",
     condition: {
       cassetteGrade: "VG+",
       tapeGrade: "VG+",

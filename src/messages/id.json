@@ -126,7 +126,7 @@
     "description": "Dapatkan info stok kaset langka terbaru, rilisan Indonesia, dan catatan Listening Room langsung ke email Anda.",
     "placeholder": "Masukkan alamat email Anda",
     "cta": "LANGGANAN",
-    "success": "Terima kasih! Email Anda tercatat pada pratinjau newsletter Phase 1 (sinkronisasi database aktif pada Phase 5).",
+    "success": "Terima kasih! Email Anda telah terdaftar untuk pembaruan katalog Kaset Pita 666.",
     "invalidEmail": "Masukkan alamat email yang valid."
   },
   "footer": {
@@ -160,8 +160,8 @@
     "subtotal": "Subtotal",
     "shippingNote": "Ongkos kirim dihitung saat checkout berdasarkan negara tujuan & zona pengiriman.",
     "reservationNote": "Stok unit unik akan direservasi selama 15 menit saat memulai checkout.",
-    "checkoutPreview": "Lanjut ke Pratinjau Checkout",
-    "phaseNotice": "Checkout & pembayaran gateway aktif di Phase 4."
+    "checkoutPreview": "Lanjut ke Checkout",
+    "phaseNotice": "Pembayaran diproses aman melalui gateway terverifikasi dalam mata uang IDR."
   },
   "search": {
     "title": "Cari Katalog Kaset",
@@ -170,7 +170,7 @@
     "resultsCount": "{count} kaset ditemukan"
   },
   "pages": {
-    "comingSoonBadge": "PRATINJAU PHASE 1",
+    "comingSoonBadge": "KATALOG KASET PITA 666",
     "backHome": "Kembali ke Beranda",
     "shopTitle": "Katalog Kaset Pita 666",
     "shopDescription": "Telusuri koleksi kaset bekas dengan penilaian 4 komponen fisik dan status uji putar.",
@@ -187,8 +187,38 @@
     "contactTitle": "Hubungi Kaset Pita 666",
     "contactDescription": "Pertanyaan kondisi kaset, permintaan foto detail, atau pengiriman internasional.",
     "authTitle": "Akun Pelanggan",
-    "authDescription": "Autentikasi Supabase Auth, profil pelanggan, buku alamat, dan riwayat pesanan akan diaktifkan pada Phase 3.",
+    "authDescription": "Kelola profil pelanggan, buku alamat pengiriman, dan riwayat pesanan Anda.",
     "checkoutTitle": "Checkout & Reservasi Stok",
-    "checkoutDescription": "Reservasi stok 15 menit, perhitungan zona pengiriman internasional, dan adaptor payment gateway akan diaktifkan pada Phase 4."
+    "checkoutDescription": "Reservasi stok otomatis 15 menit, perhitungan zona pengiriman domestik & internasional, serta pembayaran terverifikasi."
+  },
+  "auth": {
+    "loginTitle": "Masuk ke Akun",
+    "loginSubtitle": "Kelola alamat pengiriman, lacak pesanan, dan simpan preferensi koleksi Anda.",
+    "registerTitle": "Daftar Akun Baru",
+    "registerSubtitle": "Buat akun pelanggan Kaset Pita 666 untuk riwayat pesanan dan buku alamat.",
+    "email": "Alamat Email",
+    "password": "Kata Sandi",
+    "confirmPassword": "Konfirmasi Kata Sandi",
+    "fullName": "Nama Lengkap",
+    "loginCta": "MASUK",
+    "registerCta": "DAFTAR AKUN",
+    "forgotPassword": "Lupa kata sandi?",
+    "sendResetLink": "KIRIM TAUTAN RESET",
+    "backToLogin": "Kembali ke Masuk",
+    "noAccount": "Belum punya akun?",
+    "hasAccount": "Sudah punya akun?",
+    "guestNote": "Tidak wajib membuat akun — Anda tetap dapat berbelanja menggunakan Guest Checkout.",
+    "supabaseNotConfigured": "Supabase Auth belum terhubung (.env.local belum diisi). Formulir & validasi server siap aktif setelah kredensial Supabase dipasang."
+  },
+  "account": {
+    "title": "Akun Saya",
+    "subtitle": "Ringkasan profil, buku alamat pengiriman, dan riwayat pesanan.",
+    "profileTab": "Profil",
+    "addressesTab": "Alamat",
+    "ordersTab": "Pesanan",
+    "logout": "Keluar",
+    "signInRequired": "Silakan masuk untuk mengakses halaman akun Anda.",
+    "ordersEmptyTitle": "Belum ada pesanan",
+    "ordersEmptyDesc": "Riwayat pesanan lengkap dan pelacakan pengiriman akan tampil di sini."
   }
 }

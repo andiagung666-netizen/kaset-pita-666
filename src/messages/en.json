@@ -126,7 +126,7 @@
     "description": "Get new cassette drops, rare Indonesian pressings, and Listening Room stories straight to your inbox.",
     "placeholder": "Enter your email address",
     "cta": "SUBSCRIBE",
-    "success": "Thanks! Your email was captured in the Phase 1 preview (database persistence activates in Phase 5).",
+    "success": "Thanks! Your email is subscribed for Kaset Pita 666 catalog updates.",
     "invalidEmail": "Please enter a valid email address."
   },
   "footer": {
@@ -160,8 +160,8 @@
     "subtotal": "Subtotal",
     "shippingNote": "Shipping rates are calculated at checkout by destination country and zone.",
     "reservationNote": "Unique secondhand units are reserved for 15 minutes once checkout begins.",
-    "checkoutPreview": "Proceed to Checkout Preview",
-    "phaseNotice": "Live checkout & payment gateway sessions activate in Phase 4."
+    "checkoutPreview": "Proceed to Checkout",
+    "phaseNotice": "Payments are verified server-side in authoritative IDR."
   },
   "search": {
     "title": "Search Cassette Catalog",
@@ -170,7 +170,7 @@
     "resultsCount": "{count} cassettes found"
   },
   "pages": {
-    "comingSoonBadge": "PHASE 1 PREVIEW",
+    "comingSoonBadge": "KASET PITA 666 CATALOG",
     "backHome": "Back to Home",
     "shopTitle": "Kaset Pita 666 Catalog",
     "shopDescription": "Browse secondhand cassettes with transparent 4-part condition grading and playback verification.",
@@ -187,8 +187,38 @@
     "contactTitle": "Contact Kaset Pita 666",
     "contactDescription": "Questions about tape condition, extra photos, or international shipping zones.",
     "authTitle": "Customer Account",
-    "authDescription": "Supabase Auth, customer profiles, saved addresses, and order history will be activated in Phase 3.",
+    "authDescription": "Manage your customer profile, saved shipping addresses, and order history.",
     "checkoutTitle": "Checkout & Stock Reservation",
-    "checkoutDescription": "15-minute inventory reservation, international shipping zones, and payment gateway adapters will be activated in Phase 4."
+    "checkoutDescription": "15-minute inventory reservation, domestic & international shipping zones, and verified payment processing."
+  },
+  "auth": {
+    "loginTitle": "Sign In",
+    "loginSubtitle": "Manage your shipping addresses, track orders, and save your collector preferences.",
+    "registerTitle": "Create Account",
+    "registerSubtitle": "Create a Kaset Pita 666 customer account for order history and saved addresses.",
+    "email": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "loginCta": "SIGN IN",
+    "registerCta": "CREATE ACCOUNT",
+    "forgotPassword": "Forgot password?",
+    "sendResetLink": "SEND RESET LINK",
+    "backToLogin": "Back to Sign In",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "guestNote": "Account registration is optional — you can always purchase via Guest Checkout.",
+    "supabaseNotConfigured": "Supabase Auth is not connected yet (.env.local is empty). Forms and server validation are ready once Supabase credentials are configured."
+  },
+  "account": {
+    "title": "My Account",
+    "subtitle": "Manage your profile, shipping addresses, and order history.",
+    "profileTab": "Profile",
+    "addressesTab": "Addresses",
+    "ordersTab": "Orders",
+    "logout": "Sign Out",
+    "signInRequired": "Please sign in to access your customer account.",
+    "ordersEmptyTitle": "No orders yet",
+    "ordersEmptyDesc": "Your completed orders and tracking numbers will appear here."
   }
 }

@@ -3,21 +3,25 @@
 :root {
   --kp-primary: #a71920;
   --kp-accent: #b51f27;
-  --kp-background: #f5f0e7;
-  --kp-surface: #efe8db;
-  --kp-surface-elevated: #faf6ee;
-  --kp-text: #202020;
-  --kp-muted: #5c554e;
-  --kp-secondary: #d8c8b5;
-  --kp-footer: #202020;
+  --kp-neon: #ff2a3b;
+  --kp-background: #0b0a0c;
+  --kp-surface: #141115;
+  --kp-surface-elevated: #1c181d;
+  --kp-ivory: #f5f0e7;
+  --kp-text: #f5f0e7;
+  --kp-muted: #a69c92;
+  --kp-secondary: #2e272b;
+  --kp-footer: #080709;
 }
 
 @theme inline {
   --color-primary: var(--kp-primary);
   --color-accent: var(--kp-accent);
+  --color-neon: var(--kp-neon);
   --color-background: var(--kp-background);
   --color-surface: var(--kp-surface);
   --color-surface-elevated: var(--kp-surface-elevated);
+  --color-ivory: var(--kp-ivory);
   --color-foreground: var(--kp-text);
   --color-muted: var(--kp-muted);
   --color-secondary: var(--kp-secondary);
@@ -40,10 +44,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle analog paper texture overlay without hurting contrast */
-.analog-grain {
-  background-image: radial-gradient(rgba(32, 32, 32, 0.035) 1px, transparent 0);
-  background-size: 20px 20px;
+.retro-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(167, 25, 32, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 25, 32, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.neon-glow {
+  box-shadow: 0 0 24px rgba(255, 42, 59, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
