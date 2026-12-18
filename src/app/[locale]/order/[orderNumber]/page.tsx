@@ -108,6 +108,22 @@ export default async function OrderTrackingPage({
           </div>
 
           {order.paymentStatus === "pending" &&
+          order.paymentSession.paymentUrl.startsWith("https://") ? (
+            <div className="mt-5 border-t border-secondary pt-4">
+              <p className="mb-3 font-mono text-[10px] uppercase text-neon">
+                Complete Payment ({order.paymentSession.provider.toUpperCase()})
+              </p>
+              <a
+                href={order.paymentSession.paymentUrl}
+                rel="noopener noreferrer"
+                className={buttonClasses({ variant: "primary", size: "md" })}
+              >
+                Pay Now via Midtrans →
+              </a>
+            </div>
+          ) : null}
+
+          {order.paymentStatus === "pending" &&
           (process.env.NODE_ENV !== "production" ||
             (sessionUser && isAdminRole(sessionUser.role))) ? (
             <div className="mt-5 border-t border-secondary pt-4">

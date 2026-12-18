@@ -28,6 +28,11 @@ const serverEnvSchema = publicEnvSchema.extend({
     .enum(["sandbox", "midtrans", "xendit", "stripe"])
     .default("sandbox"),
   PAYMENT_WEBHOOK_SECRET: z.string().optional().default(""),
+  MIDTRANS_SERVER_KEY: z.string().optional().default(""),
+  MIDTRANS_IS_PRODUCTION: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
 });
 
 export function getPublicEnv() {
@@ -71,6 +76,9 @@ export function getServerEnv() {
       process.env.INVENTORY_RESERVATION_TIMEOUT_MINUTES || 15,
     PAYMENT_GATEWAY_PROVIDER: process.env.PAYMENT_GATEWAY_PROVIDER || "sandbox",
     PAYMENT_WEBHOOK_SECRET: process.env.PAYMENT_WEBHOOK_SECRET || "",
+    MIDTRANS_SERVER_KEY: (process.env.MIDTRANS_SERVER_KEY || "").trim(),
+    MIDTRANS_IS_PRODUCTION:
+      process.env.MIDTRANS_IS_PRODUCTION === "true" ? "true" : "false",
   });
 }
 

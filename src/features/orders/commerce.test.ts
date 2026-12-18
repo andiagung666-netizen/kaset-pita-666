@@ -11,7 +11,9 @@ import {
 } from "./service";
 import {
   getPaymentGatewayAdapter,
+  MidtransPaymentAdapter,
   SandboxPaymentAdapter,
+  signMidtransNotification,
   signSandboxWebhook,
 } from "@/features/payments/adapter";
 import { getShippingQuotesForCountry } from "@/features/shipping/adapter";
@@ -230,8 +232,79 @@ describe("Phase 4 commerce integrity & anti-double-transaction tests", () => {
     const forgedSig = signSandboxWebhook(body, "kp666-dev-sandbox-secret");
     expect(emptySecretAdapter.verifyWebhookSignature(body, forgedSig)).toBe(false);
 
-    expect(() => getPaymentGatewayAdapter("midtrans", "some-secret")).toThrow(
-      "UNSUPPORTED_PAYMENT_PROVIDER:midtrans"
+    expect(() => getPaymentGatewayAdapter("unknown_gw", "some-secret")).toThrow(
+      "UNSUPPORTED_PAYMENT_PROVIDER:unknown_gw"
     );
+  });
+
+  it("verifies Midtrans SHA-512 webhook signatures and maps transaction statuses safely", () => {
+    const serverKey = "SB-Mid-server-test-key-123";
+    const adapter = new MidtransPaymentAdapter({
+      serverKey,
+      isProduction: false,
+    });
+
+    const validSig = signMidtransNotification({
+      orderId: "KP666-2026-555555",
+      statusCode: "200",
+      grossAmount: "250000.00",
+      serverKey,
+    });
+
+    const validPayload = {
+      order_id: "KP666-2026-555555",
+      transaction_id: "mt-tx-001",
+      status_code: "200",
+      gross_amount: "250000.00",
+      transaction_status: "settlement",
+      signature_key: validSig,
+    };
+
+    expect(
+      adapter.verifyWebhookSignature(JSON.stringify(validPayload), null)
+    ).toBe(true);
+
+    // Tampered gross_amount must fail signature check
+    expect(
+      adapter.verifyWebhookSignature(
+        JSON.stringify({ ...validPayload, gross_amount: "100.00" }),
+        null
+      )
+    ).toBe(false);
+
+    // Empty server key must always fail closed
+    const unconfigured = new MidtransPaymentAdapter({ serverKey: "" });
+    expect(
+      unconfigured.verifyWebhookSignature(JSON.stringify(validPayload), null)
+    ).toBe(false);
+
+    // Status mapping checks
+    expect(adapter.parseWebhookEvent(validPayload).outcome).toBe("paid");
+    expect(
+      adapter.parseWebhookEvent({
+        ...validPayload,
+        transaction_status: "capture",
+        fraud_status: "accept",
+      }).outcome
+    ).toBe("paid");
+    expect(
+      adapter.parseWebhookEvent({
+        ...validPayload,
+        transaction_status: "capture",
+        fraud_status: "deny",
+      }).outcome
+    ).toBe("failed");
+    expect(
+      adapter.parseWebhookEvent({
+        ...validPayload,
+        transaction_status: "expire",
+      }).outcome
+    ).toBe("expired");
+    expect(
+      adapter.parseWebhookEvent({
+        ...validPayload,
+        transaction_status: "refund",
+      }).outcome
+    ).toBe("refunded");
   });
 });

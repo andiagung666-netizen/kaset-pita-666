@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerEnv } from "@/lib/env";
 import { checkRateLimit, extractClientIp } from "@/lib/security/rate-limit";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getPaymentGatewayAdapter } from "@/features/payments/adapter";
 import { processOrderPaymentOutcome } from "@/features/orders/service";
 
@@ -29,7 +30,12 @@ export async function POST(
     );
   }
 
-  if (!serverEnv.PAYMENT_WEBHOOK_SECRET.trim()) {
+  const hasRequiredSecret =
+    provider === "midtrans"
+      ? Boolean(serverEnv.MIDTRANS_SERVER_KEY.trim())
+      : Boolean(serverEnv.PAYMENT_WEBHOOK_SECRET.trim());
+
+  if (!hasRequiredSecret) {
     return NextResponse.json(
       { error: "Payment webhook secret is not configured" },
       { status: 503 }
@@ -38,10 +44,11 @@ export async function POST(
 
   let adapter;
   try {
-    adapter = getPaymentGatewayAdapter(
-      provider,
-      serverEnv.PAYMENT_WEBHOOK_SECRET
-    );
+    adapter = getPaymentGatewayAdapter(provider, {
+      webhookSecret: serverEnv.PAYMENT_WEBHOOK_SECRET,
+      midtransServerKey: serverEnv.MIDTRANS_SERVER_KEY,
+      midtransIsProduction: serverEnv.MIDTRANS_IS_PRODUCTION,
+    });
   } catch {
     return NextResponse.json(
       { error: "Unsupported payment provider" },
@@ -59,6 +66,30 @@ export async function POST(
   try {
     const payload = JSON.parse(rawBody) as Record<string, unknown>;
     const event = adapter.parseWebhookEvent(payload);
+
+    // Record verified webhook event in Supabase audit table when configured
+    const supabaseAdmin = createSupabaseAdminClient();
+    if (supabaseAdmin) {
+      await supabaseAdmin.from("payment_webhook_events").upsert(
+        {
+          provider: event.provider,
+          provider_event_id: event.eventId,
+          event_type: event.outcome,
+          signature_valid: true,
+          payload: event.rawPayload,
+          processed_at: new Date().toISOString(),
+        },
+        { onConflict: "provider,provider_event_id", ignoreDuplicates: true }
+      );
+    }
+
+    if (event.outcome === "pending") {
+      return NextResponse.json(
+        { status: "pending_acknowledged" },
+        { status: 200 }
+      );
+    }
+
     const result = processOrderPaymentOutcome({
       provider: event.provider,
       eventId: event.eventId,

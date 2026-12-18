@@ -268,13 +268,23 @@ export async function createCheckoutOrder(
 
   const gateway = getPaymentGatewayAdapter(
     serverEnv.PAYMENT_GATEWAY_PROVIDER,
-    serverEnv.PAYMENT_WEBHOOK_SECRET
+    {
+      webhookSecret: serverEnv.PAYMENT_WEBHOOK_SECRET,
+      midtransServerKey: serverEnv.MIDTRANS_SERVER_KEY,
+      midtransIsProduction: serverEnv.MIDTRANS_IS_PRODUCTION,
+    }
   );
+  const finishUrl = `${serverEnv.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "")}/order/${orderNumber}?token=${encodeURIComponent(rawToken)}`;
   const paymentSession = await gateway.createSession({
     orderNumber,
     amountIdr: totalIdr,
     idempotencyKey: input.idempotencyKey,
     expiresAtIso,
+    customerName: input.customerName,
+    customerEmail: input.email,
+    customerPhone: input.phone,
+    finishUrl,
+    reservationTimeoutMinutes: serverEnv.INVENTORY_RESERVATION_TIMEOUT_MINUTES,
   });
 
   // 4. Commit reservation + order atomically
@@ -407,6 +417,8 @@ export function processOrderPaymentOutcome(params: {
     // Secondhand cassettes require physical return & inspection before restocking;
     // do not automatically return the unit to live inventory on refund.
     order.restockPendingInspection = true;
+  } else if (params.outcome === "pending") {
+    return { status: "duplicate_ignored" };
   }
 
   return { status: "processed" };
