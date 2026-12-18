@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getCurrentSessionUser } from "@/lib/auth/guards";
+import { isAdminRole } from "@/lib/auth/roles";
 import { logoutAction } from "@/features/customers/actions";
 import { buttonClasses } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/state-feedback";
@@ -49,17 +50,30 @@ export default async function AccountPage({
           </p>
         </div>
 
-        <form action={async () => {
-          "use server";
-          await logoutAction();
-        }}>
-          <button
-            type="submit"
-            className={buttonClasses({ variant: "outline", size: "sm" })}
+        <div className="flex flex-wrap items-center gap-2">
+          {isAdminRole(session.role) ? (
+            <Link
+              href="/admin"
+              className={buttonClasses({ variant: "primary", size: "sm" })}
+            >
+              Admin Dashboard →
+            </Link>
+          ) : null}
+
+          <form
+            action={async () => {
+              "use server";
+              await logoutAction();
+            }}
           >
-            {t("logout")}
-          </button>
-        </form>
+            <button
+              type="submit"
+              className={buttonClasses({ variant: "outline", size: "sm" })}
+            >
+              {t("logout")}
+            </button>
+          </form>
+        </div>
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">

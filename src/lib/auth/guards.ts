@@ -1,6 +1,7 @@
 import "server-only";
 import { connection } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isAdminRole, isOwnerRole, normalizeRole, type AppRole } from "./roles";
 
 export interface AuthenticatedContext {
@@ -26,7 +27,8 @@ export async function getCurrentSessionUser(): Promise<AuthenticatedContext | nu
     return null;
   }
 
-  const { data: roleRow } = await supabase
+  const roleClient = createSupabaseAdminClient() ?? supabase;
+  const { data: roleRow } = await roleClient
     .from("user_roles")
     .select("role")
     .eq("user_id", user.id)
