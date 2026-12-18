@@ -30,7 +30,7 @@ export function HeroSection() {
         className="pointer-events-none absolute -left-24 top-0 h-[280px] w-[280px] rounded-full bg-neon/10 blur-[100px]"
       />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:gap-8 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
         {/* Left: Editorial Copy */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -38,26 +38,26 @@ export function HeroSection() {
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="lg:col-span-6"
         >
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-neon">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neon sm:text-[11px] sm:tracking-[0.18em]">
             {t("eyebrow")}
           </p>
 
-          <h1 className="mt-4 text-4xl font-black uppercase leading-[0.98] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 text-3xl font-black uppercase leading-[0.98] tracking-[-0.02em] text-ivory sm:mt-4 sm:text-5xl lg:text-6xl">
             <span className="block">{t("headlineLine1")}</span>
             <span className="block text-primary">{t("headlineLine2")}</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:mt-5 sm:text-base">
             {t("supporting")}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               href="/shop"
               className={buttonClasses({
                 variant: "primary",
                 size: "lg",
-                className: "neon-glow",
+                className: "neon-glow w-full justify-center sm:w-auto",
               })}
             >
               {t("ctaPrimary")}
@@ -65,7 +65,11 @@ export function HeroSection() {
             </Link>
             <Link
               href="/rare-finds"
-              className={buttonClasses({ variant: "outline", size: "lg" })}
+              className={buttonClasses({
+                variant: "outline",
+                size: "lg",
+                className: "w-full justify-center sm:w-auto",
+              })}
             >
               {t("ctaSecondary")}
             </Link>

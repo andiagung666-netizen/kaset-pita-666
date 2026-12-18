@@ -17,6 +17,7 @@ import { getPublicEnv } from "@/lib/env";
 export interface ActionResult {
   ok: boolean;
   message: string;
+  signedIn?: boolean;
 }
 
 async function getActionClientIp(): Promise<string> {
@@ -60,17 +61,35 @@ export async function loginAction(formData: FormData): Promise<ActionResult> {
     };
   }
 
+  const normalizedEmail = parsed.data.email.trim().toLowerCase();
   const { error } = await supabase.auth.signInWithPassword({
-    email: parsed.data.email,
+    email: normalizedEmail,
     password: parsed.data.password,
   });
 
   if (error) {
-    return { ok: false, message: "Invalid email or password." };
+    const errMsg = (error.message || "").toLowerCase();
+    if (errMsg.includes("email not confirmed")) {
+      return {
+        ok: false,
+        message:
+          "Email belum diverifikasi. Cek kotak masuk atau folder Spam email Anda lalu klik tautan konfirmasi.",
+      };
+    }
+    if (errMsg.includes("rate limit") || error.status === 429) {
+      return {
+        ok: false,
+        message: "Terlalu banyak percobaan login. Tunggu beberapa menit lalu coba lagi.",
+      };
+    }
+    return {
+      ok: false,
+      message: "Email atau kata sandi salah. Periksa kembali lalu coba lagi.",
+    };
   }
 
   revalidatePath("/");
-  return { ok: true, message: "Signed in successfully." };
+  return { ok: true, signedIn: true, message: "Signed in successfully." };
 }
 
 export async function registerAction(formData: FormData): Promise<ActionResult> {
@@ -101,12 +120,13 @@ export async function registerAction(formData: FormData): Promise<ActionResult> 
     };
   }
 
+  const normalizedEmail = parsed.data.email.trim().toLowerCase();
   const { NEXT_PUBLIC_SITE_URL } = getPublicEnv();
-  const { error } = await supabase.auth.signUp({
-    email: parsed.data.email,
+  const { data, error } = await supabase.auth.signUp({
+    email: normalizedEmail,
     password: parsed.data.password,
     options: {
-      emailRedirectTo: `${NEXT_PUBLIC_SITE_URL}/login`,
+      emailRedirectTo: `${NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "")}/login`,
       data: {
         full_name: parsed.data.fullName,
       },
@@ -114,12 +134,67 @@ export async function registerAction(formData: FormData): Promise<ActionResult> 
   });
 
   if (error) {
-    return { ok: false, message: "Unable to create account with those details." };
+    const errMsg = (error.message || "").toLowerCase();
+    const errCode = (error.code || "").toLowerCase();
+
+    if (
+      errCode === "user_already_exists" ||
+      errMsg.includes("already registered") ||
+      errMsg.includes("already exists")
+    ) {
+      return {
+        ok: false,
+        message: "Email ini sudah terdaftar. Silakan masuk di halaman Login.",
+      };
+    }
+
+    if (
+      errCode === "over_email_send_rate_limit" ||
+      errMsg.includes("rate limit") ||
+      error.status === 429
+    ) {
+      return {
+        ok: false,
+        message:
+          "Batas pengiriman email verifikasi tercapai. Tunggu beberapa menit lalu coba lagi.",
+      };
+    }
+
+    if (errMsg.includes("database error saving new user")) {
+      return {
+        ok: false,
+        message:
+          "Database Supabase menolak trigger pendaftaran (izin handle_new_user). Jalankan SQL migrasi 0009 di Supabase SQL Editor.",
+      };
+    }
+
+    if (errMsg.includes("password")) {
+      return {
+        ok: false,
+        message: "Kata sandi minimal 8 karakter dengan kombinasi huruf dan angka.",
+      };
+    }
+
+    return {
+      ok: false,
+      message: error.message || "Gagal membuat akun. Periksa kembali data Anda.",
+    };
+  }
+
+  if (data.session) {
+    revalidatePath("/");
+    return {
+      ok: true,
+      signedIn: true,
+      message: "Akun berhasil dibuat! Mengalihkan ke halaman akun...",
+    };
   }
 
   return {
     ok: true,
-    message: "Account created. Please check your email to confirm your address.",
+    signedIn: false,
+    message:
+      "Akun berhasil dibuat! Silakan cek kotak masuk / Spam email Anda untuk konfirmasi sebelum login.",
   };
 }
 

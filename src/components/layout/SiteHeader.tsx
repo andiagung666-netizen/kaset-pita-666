@@ -41,20 +41,20 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-secondary bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-4 sm:px-6 lg:px-8">
         {/* Left: Brand Logo & Wordmark */}
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label={t("menu")}
-            className="inline-flex h-9 w-9 items-center justify-center border border-secondary text-ivory hover:border-primary lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-secondary text-ivory hover:border-primary lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-9 w-9 shrink-0 overflow-hidden border border-primary/60 bg-black">
+          <Link href="/" className="group flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="relative h-8 w-8 shrink-0 overflow-hidden border border-primary/60 bg-black sm:h-9 sm:w-9">
               <Image
                 src={STORE_BRAND.logoPath}
                 alt={STORE_BRAND.name}
@@ -64,8 +64,8 @@ export function SiteHeader() {
                 priority
               />
             </div>
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-sm font-extrabold tracking-[0.08em] text-ivory sm:text-base">
+            <div className="flex min-w-0 items-baseline gap-2.5">
+              <span className="whitespace-nowrap text-xs font-extrabold tracking-[0.06em] text-ivory sm:text-base sm:tracking-[0.08em]">
                 {STORE_BRAND.name}
               </span>
               <span className="hidden border-l border-secondary pl-2.5 font-mono text-[10px] tracking-[0.16em] text-muted xl:inline-block">
@@ -158,7 +158,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Right: Locale, Currency, Search, Account, Cart */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2.5">
           {/* Locale Switcher */}
           <div
             className="hidden items-center border border-secondary bg-surface sm:flex"
@@ -204,16 +204,16 @@ export function SiteHeader() {
             type="button"
             onClick={() => setIsSearchOpen(true)}
             aria-label={t("search")}
-            className="inline-flex h-9 w-9 items-center justify-center text-ivory/90 transition-colors hover:text-neon cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center text-ivory/90 transition-colors hover:text-neon cursor-pointer"
           >
             <Search className="h-[18px] w-[18px]" />
           </button>
 
           {/* Account */}
           <Link
-            href="/login"
+            href="/account"
             aria-label={t("account")}
-            className="inline-flex h-9 w-9 items-center justify-center text-ivory/90 transition-colors hover:text-neon"
+            className="inline-flex h-10 w-10 items-center justify-center text-ivory/90 transition-colors hover:text-neon"
           >
             <User className="h-[18px] w-[18px]" />
           </Link>
@@ -223,10 +223,10 @@ export function SiteHeader() {
             type="button"
             onClick={() => setIsCartOpen(true)}
             aria-label={t("cart")}
-            className="relative inline-flex h-9 w-9 items-center justify-center text-ivory/90 transition-colors hover:text-neon cursor-pointer"
+            className="relative inline-flex h-10 w-10 items-center justify-center text-ivory/90 transition-colors hover:text-neon cursor-pointer"
           >
             <ShoppingBag className="h-[18px] w-[18px]" />
-            <span className="absolute -right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center bg-primary px-1 font-mono text-[10px] font-bold text-white">
+            <span className="absolute right-0.5 top-1 flex h-4 min-w-4 items-center justify-center bg-primary px-1 font-mono text-[10px] font-bold leading-none text-white">
               {cartCount}
             </span>
           </button>
@@ -240,7 +240,7 @@ export function SiteHeader() {
             className="fixed inset-0 bg-black/75 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col border-r border-secondary bg-surface p-6">
+          <div className="relative z-10 flex h-dvh w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-secondary bg-surface p-5">
             <div className="flex items-center justify-between border-b border-secondary pb-4">
               <span className="font-mono text-xs font-bold tracking-[0.14em] text-ivory">
                 {STORE_BRAND.name}
@@ -249,13 +249,13 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label={t("close")}
-                className="p-1 text-muted hover:text-ivory"
+                className="inline-flex h-9 w-9 items-center justify-center text-muted hover:text-ivory"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <nav className="mt-6 flex flex-col gap-3">
+            <nav className="mt-4 flex flex-col gap-1">
               {[
                 { href: "/", label: t("home") },
                 { href: "/shop", label: t("shop") },
@@ -264,13 +264,14 @@ export function SiteHeader() {
                 { href: "/rare-finds", label: t("rareFinds") },
                 { href: "/editorial", label: t("editorial") },
                 { href: "/about", label: t("about") },
-                { href: "/login", label: t("account") },
+                { href: "/account", label: t("account") },
+                { href: "/login", label: "Login / Register" },
               ].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-secondary/60 py-2.5 text-sm font-semibold uppercase tracking-[0.08em] text-ivory hover:text-neon"
+                  className="border-b border-secondary/60 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-ivory hover:text-neon"
                 >
                   {item.label}
                 </Link>

@@ -74,8 +74,8 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2">
-          <div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <p className="font-mono text-sm font-bold text-ivory">
               {formatCurrency(product.sellingPriceIdr, currency)}
             </p>
@@ -90,6 +90,7 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
             size="sm"
             variant={added ? "outline" : "primary"}
             onClick={() => addToCart(product)}
+            className="min-h-[38px] shrink-0"
           >
             {added ? t("addedToCart") : t("addToCart")}
           </Button>

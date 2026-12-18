@@ -8,10 +8,10 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-primary/40 bg-footer text-ivory">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-4">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="col-span-2 space-y-4 lg:col-span-1">
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 overflow-hidden border border-primary/60 bg-black">
                 <Image
