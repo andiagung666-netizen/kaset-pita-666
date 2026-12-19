@@ -1,6 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { getAdminPageSession } from "@/lib/auth/guards";
-import { SAMPLE_CASSETTES } from "@/features/catalog/sample-catalog";
+import { getCatalogProducts } from "@/features/catalog/queries";
 
 export default async function AdminInventoryPage({
   params,
@@ -12,10 +12,12 @@ export default async function AdminInventoryPage({
   const session = await getAdminPageSession();
   if (!session) return null;
 
+  const products = await getCatalogProducts();
+
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-black uppercase text-ivory">
-        Inventory Units & Movements
+        Inventory Units & Movements ({products.length})
       </h1>
       <div className="border border-secondary bg-surface p-5 text-xs">
         <p className="mb-4 text-muted">
@@ -23,15 +25,19 @@ export default async function AdminInventoryPage({
           15-minute checkout reservation lock.
         </p>
         <ul className="space-y-2 font-mono">
-          {SAMPLE_CASSETTES.map((item) => (
+          {products.map((item) => (
             <li
               key={item.id}
-              className="flex justify-between border-b border-secondary/60 pb-2"
+              className="flex flex-wrap items-center justify-between gap-2 border-b border-secondary/60 pb-2"
             >
               <span className="text-ivory">
                 {item.sku} — {item.artistName} ({item.albumTitle})
               </span>
-              <span className="text-neon">AVAILABLE ({item.stockQuantity})</span>
+              <span className="text-neon">
+                {item.stockQuantity > 0
+                  ? `AVAILABLE (${item.stockQuantity})`
+                  : "SOLD OUT (0)"}
+              </span>
             </li>
           ))}
         </ul>

@@ -2,6 +2,8 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { z } from "zod";
 import { SAMPLE_CASSETTES } from "@/features/catalog/sample-catalog";
+import { getCatalogProducts } from "@/features/catalog/queries";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { resolveShippingQuote } from "@/features/shipping/adapter";
 import {
   getPaymentGatewayAdapter,
@@ -111,6 +113,7 @@ interface CommerceMemoryStore {
   orderNumberByIdempotency: Map<string, string>;
   reservationsByProduct: Map<string, ReservationEntry>;
   soldQuantityByProduct: Map<string, number>;
+  knownProductBaseStock: Map<string, number>;
   processedWebhookKeys: Set<string>;
 }
 
@@ -125,6 +128,7 @@ const commerceStore: CommerceMemoryStore =
     orderNumberByIdempotency: new Map<string, string>(),
     reservationsByProduct: new Map<string, ReservationEntry>(),
     soldQuantityByProduct: new Map<string, number>(),
+    knownProductBaseStock: new Map<string, number>(),
     processedWebhookKeys: new Set<string>(),
   });
 
@@ -133,6 +137,7 @@ const {
   orderNumberByIdempotency,
   reservationsByProduct,
   soldQuantityByProduct,
+  knownProductBaseStock,
   processedWebhookKeys,
 } = commerceStore;
 
@@ -149,6 +154,7 @@ export function resetCommerceMemoryStoreForTests() {
   orderNumberByIdempotency.clear();
   reservationsByProduct.clear();
   soldQuantityByProduct.clear();
+  knownProductBaseStock.clear();
   processedWebhookKeys.clear();
 }
 
@@ -174,13 +180,15 @@ export function getAvailableStockForProduct(
   nowMs = Date.now()
 ): number {
   releaseExpiredInMemoryReservations(nowMs);
-  const product = SAMPLE_CASSETTES.find((p) => p.id === productId);
-  if (!product) return 0;
+  const sampleProduct = SAMPLE_CASSETTES.find((p) => p.id === productId);
+  const baseStock =
+    knownProductBaseStock.get(productId) ?? sampleProduct?.stockQuantity;
+  if (baseStock === undefined) return 0;
 
   const sold = soldQuantityByProduct.get(productId) ?? 0;
   const activeRes = reservationsByProduct.get(productId);
   const reserved = activeRes && activeRes.status === "active" ? activeRes.quantity : 0;
-  return Math.max(0, product.stockQuantity - sold - reserved);
+  return Math.max(0, baseStock - sold - reserved);
 }
 
 export async function createCheckoutOrder(
@@ -231,12 +239,18 @@ export async function createCheckoutOrder(
     );
   }
 
+  // Load merged live Supabase + sample catalog so newly uploaded products work at checkout
+  const allCatalogProducts = await getCatalogProducts();
+  for (const p of allCatalogProducts) {
+    knownProductBaseStock.set(p.id, p.stockQuantity);
+  }
+
   // Validate all requested items & authoritative server prices before mutating
   let subtotalIdr = 0;
   const resolvedItems: StoredOrderRecord["items"] = [];
 
   for (const [productId, totalQuantity] of aggregatedQtyByProduct.entries()) {
-    const product = SAMPLE_CASSETTES.find((p) => p.id === productId);
+    const product = allCatalogProducts.find((p) => p.id === productId);
     if (!product) {
       throw new Error("PRODUCT_NOT_FOUND");
     }
@@ -329,6 +343,31 @@ export async function createCheckoutOrder(
 
   ordersByNumber.set(orderNumber, record);
   orderNumberByIdempotency.set(input.idempotencyKey, orderNumber);
+
+  // Persist order snapshot to Supabase `orders` when configured so Customer & Admin dashboards see live orders
+  const supabaseAdmin = createSupabaseAdminClient();
+  if (supabaseAdmin) {
+    try {
+      await supabaseAdmin.from("orders").insert({
+        order_number: record.orderNumber,
+        idempotency_key: record.idempotencyKey,
+        user_id: record.userId,
+        guest_email: record.guestEmail,
+        guest_access_token_hash: record.guestAccessTokenHash,
+        customer_name: record.customerName,
+        customer_phone: record.customerPhone,
+        shipping_address_snapshot: record.shippingAddress,
+        subtotal_idr: record.subtotalIdr,
+        shipping_fee_idr: record.shippingFeeIdr,
+        total_idr: record.totalIdr,
+        currency: "IDR",
+        order_status: record.orderStatus,
+        payment_status: record.paymentStatus,
+      });
+    } catch {
+      // Non-fatal in sandbox/local fallback mode
+    }
+  }
 
   return {
     order: record,

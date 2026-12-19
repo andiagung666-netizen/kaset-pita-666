@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getCurrentSessionUser } from "@/lib/auth/guards";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { updateProfileAction } from "@/features/customers/actions";
+import { ProfileForm } from "@/components/account/ProfileForm";
 import { buttonClasses } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/state-feedback";
 
@@ -47,46 +47,36 @@ export default async function AccountProfilePage({
         .maybeSingle()
     : { data: null };
 
+  const preferredLocale =
+    profile?.preferred_locale === "en" ? "en" : "id";
+  const preferredCurrency = (
+    ["IDR", "USD", "EUR", "SGD", "JPY"].includes(profile?.preferred_currency)
+      ? profile.preferred_currency
+      : "IDR"
+  ) as "IDR" | "USD" | "EUR" | "SGD" | "JPY";
+
   return (
-    <section className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-      <h1 className="text-2xl font-black uppercase text-ivory">
-        {t("profileTab")}
-      </h1>
-      <form
-        action={async (fd) => {
-          "use server";
-          await updateProfileAction(fd);
-        }}
-        className="mt-6 space-y-4 border border-secondary bg-surface p-6"
-      >
-        <div>
-          <label className="block font-mono text-xs uppercase text-muted">
-            Full Name
-          </label>
-          <input
-            name="fullName"
-            defaultValue={profile?.full_name ?? ""}
-            required
-            className="mt-1 w-full border border-secondary bg-background px-3 py-2 text-sm text-ivory"
-          />
-        </div>
-        <div>
-          <label className="block font-mono text-xs uppercase text-muted">
-            Phone / WhatsApp
-          </label>
-          <input
-            name="phone"
-            defaultValue={profile?.phone ?? ""}
-            className="mt-1 w-full border border-secondary bg-background px-3 py-2 text-sm text-ivory"
-          />
-        </div>
-        <button
-          type="submit"
-          className={buttonClasses({ variant: "primary", size: "md" })}
+    <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-12">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-black uppercase text-ivory">
+          {t("profileTab")}
+        </h1>
+        <Link
+          href="/account"
+          className={buttonClasses({ variant: "outline", size: "sm" })}
         >
-          Save Profile
-        </button>
-      </form>
+          ← {t("title")}
+        </Link>
+      </div>
+      <ProfileForm
+        initial={{
+          fullName: profile?.full_name ?? "",
+          phone: profile?.phone ?? "",
+          preferredLocale,
+          preferredCurrency,
+          newsletterSubscribed: Boolean(profile?.newsletter_subscribed),
+        }}
+      />
     </section>
   );
 }

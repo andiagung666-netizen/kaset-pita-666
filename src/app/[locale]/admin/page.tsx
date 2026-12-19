@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getAdminPageSession } from "@/lib/auth/guards";
 import { getCatalogProducts } from "@/features/catalog/queries";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { listRecentAuditLogs } from "@/lib/security/audit";
 import { formatCurrency } from "@/lib/currency";
 import { buttonClasses } from "@/components/ui/button";
@@ -24,7 +25,39 @@ export default async function AdminDashboardPage({
   const lowStockCount = products.filter(
     (item) => item.stockQuantity <= 1
   ).length;
-  const recentAuditLogs = listRecentAuditLogs(5);
+
+  let pendingPaymentsCount = 0;
+  let auditEntries: Array<{
+    id: string;
+    action: string;
+    entityType: string;
+    createdAtIso: string;
+  }> = listRecentAuditLogs(10);
+
+  const supabaseAdmin = createSupabaseAdminClient();
+  if (supabaseAdmin) {
+    const [{ count }, { data: dbLogs }] = await Promise.all([
+      supabaseAdmin
+        .from("orders")
+        .select("id", { count: "exact", head: true })
+        .eq("payment_status", "pending"),
+      supabaseAdmin
+        .from("audit_logs")
+        .select("id, action, entity_type, created_at")
+        .order("created_at", { ascending: false })
+        .limit(10),
+    ]);
+
+    pendingPaymentsCount = count ?? 0;
+    if (dbLogs && dbLogs.length > 0) {
+      auditEntries = dbLogs.map((l) => ({
+        id: String(l.id),
+        action: String(l.action),
+        entityType: String(l.entity_type),
+        createdAtIso: String(l.created_at),
+      }));
+    }
+  }
 
   return (
     <div className="space-y-8">
@@ -53,7 +86,7 @@ export default async function AdminDashboardPage({
             label: "Catalog Value",
             value: formatCurrency(totalCatalogValue, "IDR"),
           },
-          { label: "Pending Payments", value: "0" },
+          { label: "Pending Payments", value: String(pendingPaymentsCount) },
         ].map((kpi) => (
           <div
             key={kpi.label}
@@ -73,21 +106,21 @@ export default async function AdminDashboardPage({
         <h2 className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-ivory">
           Recent Security Audit Logs
         </h2>
-        {recentAuditLogs.length === 0 ? (
+        {auditEntries.length === 0 ? (
           <p className="mt-3 text-xs text-muted">
-            No administrative mutations recorded in this session yet.
+            No administrative mutations recorded yet.
           </p>
         ) : (
           <ul className="mt-3 space-y-2 font-mono text-xs">
-            {recentAuditLogs.map((log) => (
+            {auditEntries.map((log) => (
               <li
                 key={log.id}
-                className="flex justify-between border-b border-secondary/50 pb-2 text-muted"
+                className="flex flex-wrap justify-between gap-2 border-b border-secondary/50 pb-2 text-muted"
               >
                 <span>
                   {log.action} ({log.entityType})
                 </span>
-                <span>{log.createdAtIso}</span>
+                <span>{new Date(log.createdAtIso).toLocaleString("id-ID")}</span>
               </li>
             ))}
           </ul>

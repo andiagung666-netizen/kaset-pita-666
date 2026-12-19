@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requireAuthenticatedUser } from "@/lib/auth/guards";
 import { checkRateLimit } from "@/lib/security/rate-limit";
@@ -354,9 +355,16 @@ export async function upsertAddressAction(
   return { ok: true, message: "Address saved." };
 }
 
+const uuidSchema = z.string().uuid("Invalid address identifier.");
+
 export async function deleteAddressAction(
   addressId: string
 ): Promise<ActionResult> {
+  const parsedId = uuidSchema.safeParse(addressId);
+  if (!parsedId.success) {
+    return { ok: false, message: "Invalid address identifier." };
+  }
+
   const ctx = await requireAuthenticatedUser();
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
@@ -366,7 +374,7 @@ export async function deleteAddressAction(
   const { error } = await supabase
     .from("addresses")
     .delete()
-    .eq("id", addressId)
+    .eq("id", parsedId.data)
     .eq("user_id", ctx.userId);
 
   if (error) {
