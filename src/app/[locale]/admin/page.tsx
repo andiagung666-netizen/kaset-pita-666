@@ -1,8 +1,10 @@
 import { setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { getAdminPageSession } from "@/lib/auth/guards";
-import { SAMPLE_CASSETTES } from "@/features/catalog/sample-catalog";
+import { getCatalogProducts } from "@/features/catalog/queries";
 import { listRecentAuditLogs } from "@/lib/security/audit";
 import { formatCurrency } from "@/lib/currency";
+import { buttonClasses } from "@/components/ui/button";
 
 export default async function AdminDashboardPage({
   params,
@@ -14,29 +16,38 @@ export default async function AdminDashboardPage({
   const session = await getAdminPageSession();
   if (!session) return null;
 
-  const totalCatalogValue = SAMPLE_CASSETTES.reduce(
+  const products = await getCatalogProducts();
+  const totalCatalogValue = products.reduce(
     (sum, item) => sum + item.sellingPriceIdr,
     0
   );
-  const lowStockCount = SAMPLE_CASSETTES.filter(
+  const lowStockCount = products.filter(
     (item) => item.stockQuantity <= 1
   ).length;
   const recentAuditLogs = listRecentAuditLogs(5);
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-black uppercase text-ivory">
-          Admin Dashboard Overview
-        </h1>
-        <p className="mt-1 text-xs text-muted">
-          Single-vendor operations summary, inventory status, and audit trail.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-black uppercase text-ivory">
+            Admin Dashboard Overview
+          </h1>
+          <p className="mt-1 text-xs text-muted">
+            Single-vendor operations summary, inventory status, and audit trail.
+          </p>
+        </div>
+        <Link
+          href="/admin/products/new"
+          className={buttonClasses({ variant: "primary", size: "sm" })}
+        >
+          + Upload Kaset Baru
+        </Link>
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {[
-          { label: "Products", value: String(SAMPLE_CASSETTES.length) },
+          { label: "Products", value: String(products.length) },
           { label: "1-of-1 Low Stock", value: String(lowStockCount) },
           {
             label: "Catalog Value",

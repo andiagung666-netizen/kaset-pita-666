@@ -12,10 +12,31 @@ import {
 } from "@/lib/validation/admin";
 import { parseTracklistText } from "@/features/catalog/tracks";
 import { updateOrderFulfillmentStatusInMemory } from "@/features/orders/service";
+import {
+  sanitizeStorageFilename,
+  validateProductAudioUpload,
+  validateProductImageUpload,
+} from "@/lib/security/upload";
+
+const PRODUCT_MEDIA_BUCKET = "product-media";
 
 export interface AdminActionResult {
   ok: boolean;
   message: string;
+  slug?: string;
+}
+
+async function ensureProductMediaBucket(
+  supabaseAdmin: NonNullable<ReturnType<typeof createSupabaseAdminClient>>
+) {
+  const { data: buckets } = await supabaseAdmin.storage.listBuckets();
+  const exists = (buckets ?? []).some((b) => b.name === PRODUCT_MEDIA_BUCKET);
+  if (!exists) {
+    await supabaseAdmin.storage.createBucket(PRODUCT_MEDIA_BUCKET, {
+      public: true,
+      fileSizeLimit: 10 * 1024 * 1024,
+    });
+  }
 }
 
 export async function adminCreateProductAction(
@@ -64,8 +85,133 @@ export async function adminCreateProductAction(
     }
   }
 
+  const frontImageEntry = formData.get("frontImage");
+  const frontImage =
+    frontImageEntry instanceof File && frontImageEntry.size > 0
+      ? frontImageEntry
+      : null;
+
+  const galleryImages = formData
+    .getAll("galleryImages")
+    .filter((entry): entry is File => entry instanceof File && entry.size > 0)
+    .slice(0, 4);
+
+  const audioEntry = formData.get("previewAudio");
+  const previewAudio =
+    audioEntry instanceof File && audioEntry.size > 0 ? audioEntry : null;
+
+  if (frontImage) {
+    const check = validateProductImageUpload(frontImage);
+    if (!check.valid) {
+      return { ok: false, message: `Foto utama: ${check.error}` };
+    }
+  }
+
+  for (const img of galleryImages) {
+    const check = validateProductImageUpload(img);
+    if (!check.valid) {
+      return { ok: false, message: `Foto galeri (${img.name}): ${check.error}` };
+    }
+  }
+
+  if (previewAudio) {
+    const check = validateProductAudioUpload(previewAudio);
+    if (!check.valid) {
+      return { ok: false, message: `Audio preview: ${check.error}` };
+    }
+  }
+
+  const isFeatured = formData.get("isFeatured") === "on";
+  const isNewArrival = formData.get("isNewArrival") !== "off";
+  const isRareFind = formData.get("isRareFind") === "on";
+
   const supabaseAdmin = createSupabaseAdminClient();
   if (supabaseAdmin) {
+    const uploadedImages: Array<{
+      url: string;
+      alt: string;
+      role: "front" | "detail";
+      isPrimary: boolean;
+    }> = [];
+    let uploadedAudioUrl: string | null = null;
+
+    if (frontImage || galleryImages.length > 0 || previewAudio) {
+      await ensureProductMediaBucket(supabaseAdmin);
+
+      const safeSku = sanitizeStorageFilename(parsed.data.sku);
+      const stamp = Date.now();
+
+      if (frontImage) {
+        const path = `products/${safeSku}/${stamp}-front-${sanitizeStorageFilename(frontImage.name)}`;
+        const bytes = Buffer.from(await frontImage.arrayBuffer());
+        const { error: uploadErr } = await supabaseAdmin.storage
+          .from(PRODUCT_MEDIA_BUCKET)
+          .upload(path, bytes, {
+            contentType: frontImage.type,
+            upsert: false,
+          });
+        if (uploadErr) {
+          return {
+            ok: false,
+            message: `Gagal mengunggah foto utama ke Supabase Storage: ${uploadErr.message}`,
+          };
+        }
+        const { data: pub } = supabaseAdmin.storage
+          .from(PRODUCT_MEDIA_BUCKET)
+          .getPublicUrl(path);
+        uploadedImages.push({
+          url: pub.publicUrl,
+          alt: `${parsed.data.artistName} — ${parsed.data.albumTitle} cassette`,
+          role: "front",
+          isPrimary: true,
+        });
+      }
+
+      for (let i = 0; i < galleryImages.length; i++) {
+        const img = galleryImages[i];
+        const path = `products/${safeSku}/${stamp}-gallery-${i + 1}-${sanitizeStorageFilename(img.name)}`;
+        const bytes = Buffer.from(await img.arrayBuffer());
+        const { error: uploadErr } = await supabaseAdmin.storage
+          .from(PRODUCT_MEDIA_BUCKET)
+          .upload(path, bytes, {
+            contentType: img.type,
+            upsert: false,
+          });
+        if (!uploadErr) {
+          const { data: pub } = supabaseAdmin.storage
+            .from(PRODUCT_MEDIA_BUCKET)
+            .getPublicUrl(path);
+          uploadedImages.push({
+            url: pub.publicUrl,
+            alt: `${parsed.data.artistName} — ${parsed.data.albumTitle} detail ${i + 1}`,
+            role: "detail",
+            isPrimary: !frontImage && i === 0,
+          });
+        }
+      }
+
+      if (previewAudio) {
+        const path = `audio/${safeSku}/${stamp}-${sanitizeStorageFilename(previewAudio.name)}`;
+        const bytes = Buffer.from(await previewAudio.arrayBuffer());
+        const { error: audioErr } = await supabaseAdmin.storage
+          .from(PRODUCT_MEDIA_BUCKET)
+          .upload(path, bytes, {
+            contentType: previewAudio.type || "audio/mpeg",
+            upsert: false,
+          });
+        if (audioErr) {
+          return {
+            ok: false,
+            message: `Gagal mengunggah audio preview: ${audioErr.message}`,
+          };
+        }
+        const { data: pub } = supabaseAdmin.storage
+          .from(PRODUCT_MEDIA_BUCKET)
+          .getPublicUrl(path);
+        uploadedAudioUrl = pub.publicUrl;
+      }
+    }
+
     const { data, error } = await supabaseAdmin
       .from("products")
       .insert({
@@ -74,16 +220,21 @@ export async function adminCreateProductAction(
         album_title: parsed.data.albumTitle,
         artist_name: parsed.data.artistName,
         release_year: parsed.data.releaseYear,
-        record_label: parsed.data.recordLabel,
+        record_label: parsed.data.recordLabel || "Independent / Archive",
         country_of_origin: parsed.data.countryOfOrigin,
         cassette_grade: parsed.data.cassetteGrade,
         tape_grade: parsed.data.tapeGrade,
         jcard_grade: parsed.data.jcardGrade,
         case_grade: parsed.data.caseGrade,
         playback_test_status: parsed.data.playbackTestStatus,
+        playback_test_notes_id: parsed.data.playbackTestNotes,
         playback_test_notes_en: parsed.data.playbackTestNotes,
+        physical_defects_id: parsed.data.physicalDefects,
         physical_defects_en: parsed.data.physicalDefects,
         selling_price_idr: parsed.data.sellingPriceIdr,
+        is_featured: isFeatured,
+        is_new_arrival: isNewArrival,
+        is_rare_find: isRareFind,
         publication_status: "published",
         published_at: new Date().toISOString(),
       })
@@ -91,31 +242,72 @@ export async function adminCreateProductAction(
       .single();
 
     if (error) {
-      return { ok: false, message: "Database insert failed for product." };
+      if (error.code === "23505") {
+        return {
+          ok: false,
+          message: "SKU atau Slug sudah digunakan oleh produk lain. Gunakan SKU & Slug yang unik.",
+        };
+      }
+      return {
+        ok: false,
+        message: `Gagal menyimpan produk ke database: ${error.message}`,
+      };
     }
 
-    if (parsedTracks.length > 0) {
-      await supabaseAdmin.from("product_tracks").insert(
-        parsedTracks.map((tr, idx) => ({
+    if (uploadedImages.length > 0) {
+      await supabaseAdmin.from("product_images").insert(
+        uploadedImages.map((img, idx) => ({
           product_id: data.id,
-          side: tr.side,
-          track_number: tr.trackNumber,
-          title: tr.title,
-          duration: tr.duration ?? null,
-          preview_audio_url: tr.previewAudioUrl ?? null,
+          image_url: img.url,
+          alt_text: img.alt,
+          image_role: img.role,
+          is_primary: img.isPrimary,
           sort_order: idx,
         }))
       );
     }
 
-    // Create initial inventory unit record(s) for this secondhand cassette
-    await supabaseAdmin.from("inventory_units").insert({
+    const tracksToInsert =
+      parsedTracks.length > 0
+        ? parsedTracks.map((tr, idx) => ({
+            product_id: data.id,
+            side: tr.side,
+            track_number: tr.trackNumber,
+            title: tr.title,
+            duration: tr.duration ?? null,
+            preview_audio_url:
+              tr.previewAudioUrl ?? (idx === 0 ? uploadedAudioUrl : null),
+            sort_order: idx,
+          }))
+        : uploadedAudioUrl
+          ? [
+              {
+                product_id: data.id,
+                side: "A" as const,
+                track_number: 1,
+                title: `${parsed.data.albumTitle} (Audio Preview)`,
+                duration: "00:20",
+                preview_audio_url: uploadedAudioUrl,
+                sort_order: 0,
+              },
+            ]
+          : [];
+
+    if (tracksToInsert.length > 0) {
+      await supabaseAdmin.from("product_tracks").insert(tracksToInsert);
+    }
+
+    // Create individual inventory unit records using `unit_code` (schema 0001)
+    const unitCount = Math.max(1, parsed.data.stockQuantity);
+    const inventoryRows = Array.from({ length: unitCount }, (_, idx) => ({
       product_id: data.id,
-      unit_sku: parsed.data.sku,
-      quantity_total: parsed.data.stockQuantity,
-      quantity_available: parsed.data.stockQuantity,
+      unit_code:
+        unitCount === 1
+          ? parsed.data.sku
+          : `${parsed.data.sku}-U${idx + 1}`,
       status: "available",
-    });
+    }));
+    await supabaseAdmin.from("inventory_units").insert(inventoryRows);
 
     // Link genre if found in catalog genres table
     const { data: genreRow } = await supabaseAdmin
@@ -140,7 +332,9 @@ export async function adminCreateProductAction(
       metadata: {
         sku: parsed.data.sku,
         stockQuantity: parsed.data.stockQuantity,
-        trackCount: parsedTracks.length,
+        imageCount: uploadedImages.length,
+        hasAudio: Boolean(uploadedAudioUrl),
+        trackCount: tracksToInsert.length,
       },
     });
 
@@ -150,7 +344,11 @@ export async function adminCreateProductAction(
       action: "product.create",
       entityType: "products",
       entityId: data.id,
-      metadata: { sku: parsed.data.sku, trackCount: parsedTracks.length },
+      metadata: {
+        sku: parsed.data.sku,
+        imageCount: uploadedImages.length,
+        trackCount: tracksToInsert.length,
+      },
     });
   } else {
     recordAuditLog({
@@ -163,10 +361,15 @@ export async function adminCreateProductAction(
     });
   }
 
+  revalidatePath("/");
+  revalidatePath("/shop");
+  revalidatePath("/new-arrivals");
+  revalidatePath("/rare-finds");
   revalidatePath("/admin/products");
   return {
     ok: true,
-    message: `Product ${parsed.data.sku} saved with ${parsedTracks.length} track(s).`,
+    slug: parsed.data.slug,
+    message: `Kaset ${parsed.data.artistName} — ${parsed.data.albumTitle} (${parsed.data.sku}) berhasil diunggah & dipublikasikan!`,
   };
 }
 

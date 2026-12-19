@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getAdminPageSession } from "@/lib/auth/guards";
-import { SAMPLE_CASSETTES } from "@/features/catalog/sample-catalog";
+import { getCatalogProducts } from "@/features/catalog/queries";
 import { formatCurrency } from "@/lib/currency";
 import { buttonClasses } from "@/components/ui/button";
 
@@ -15,15 +15,19 @@ export default async function AdminProductsPage({
   const session = await getAdminPageSession();
   if (!session) return null;
 
+  const products = await getCatalogProducts();
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-black uppercase text-ivory">Products</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-black uppercase text-ivory">
+          Products ({products.length})
+        </h1>
         <Link
           href="/admin/products/new"
           className={buttonClasses({ variant: "primary", size: "sm" })}
         >
-          Add New Cassette
+          + Upload Kaset Baru
         </Link>
       </div>
 
@@ -40,7 +44,7 @@ export default async function AdminProductsPage({
             </tr>
           </thead>
           <tbody className="divide-y divide-secondary/60">
-            {SAMPLE_CASSETTES.map((item) => (
+            {products.map((item) => (
               <tr key={item.id}>
                 <td className="px-4 py-3 font-mono text-ivory">{item.sku}</td>
                 <td className="px-4 py-3">
@@ -58,12 +62,20 @@ export default async function AdminProductsPage({
                   {item.stockQuantity}
                 </td>
                 <td className="px-4 py-3">
-                  <Link
-                    href={`/admin/products/${item.id}`}
-                    className="font-mono text-[11px] text-neon hover:underline"
-                  >
-                    Edit
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href={`/product/${item.slug}`}
+                      className="font-mono text-[11px] text-ivory/80 hover:text-neon hover:underline"
+                    >
+                      View
+                    </Link>
+                    <Link
+                      href={`/admin/products/${item.id}`}
+                      className="font-mono text-[11px] text-neon hover:underline"
+                    >
+                      Edit
+                    </Link>
+                  </div>
                 </td>
               </tr>
             ))}
