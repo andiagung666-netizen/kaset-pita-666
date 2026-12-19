@@ -27,14 +27,33 @@ export async function getCurrentSessionUser(): Promise<AuthenticatedContext | nu
     return null;
   }
 
-  const roleClient = createSupabaseAdminClient() ?? supabase;
-  const { data: roleRow } = await roleClient
+  let resolvedRole: string | null = null;
+
+  // 1. Try authenticated session client first (uses verified auth cookies + RLS "Users read own role")
+  const { data: sessionRoleRow } = await supabase
     .from("user_roles")
     .select("role")
     .eq("user_id", user.id)
     .maybeSingle();
 
-  const role = normalizeRole(roleRow?.role ?? "customer");
+  if (sessionRoleRow?.role) {
+    resolvedRole = sessionRoleRow.role;
+  } else {
+    // 2. Fallback to service-role admin client if available
+    const adminClient = createSupabaseAdminClient();
+    if (adminClient) {
+      const { data: adminRoleRow } = await adminClient
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (adminRoleRow?.role) {
+        resolvedRole = adminRoleRow.role;
+      }
+    }
+  }
+
+  const role = normalizeRole(resolvedRole ?? "customer");
 
   return {
     userId: user.id,

@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { getAdminPageSession } from "@/lib/auth/guards";
+import { getAdminPageSession, getCurrentSessionUser } from "@/lib/auth/guards";
 import { buttonClasses } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/state-feedback";
 
@@ -24,17 +24,22 @@ export default async function AdminLayout({
   const session = await getAdminPageSession();
 
   if (!session) {
+    const currentUser = await getCurrentSessionUser();
+    const description = currentUser
+      ? `Anda login sebagai ${currentUser.email} dengan role "${currentUser.role.toUpperCase()}". Akses /admin membutuhkan role OWNER atau ADMIN di tabel public.user_roles.`
+      : "Access to /admin requires an authenticated Owner or Admin account verified via server-side RBAC (user_roles). Silakan login terlebih dahulu.";
+
     return (
       <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
         <ErrorState
           title="403 — Admin Authorization Required"
-          description="Access to /admin requires an authenticated Owner or Admin account verified via server-side RBAC (user_roles)."
+          description={description}
           action={
             <Link
-              href="/login"
+              href={currentUser ? "/account" : "/login"}
               className={buttonClasses({ variant: "primary", size: "sm" })}
             >
-              Sign In
+              {currentUser ? "Ke Halaman Akun" : "Sign In"}
             </Link>
           }
         />
