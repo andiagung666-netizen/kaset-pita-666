@@ -29,8 +29,8 @@ export async function getCurrentSessionUser(): Promise<AuthenticatedContext | nu
 
   let resolvedRole: string | null = null;
 
-  // 1. Try authenticated session client first (uses verified auth cookies + RLS "Users read own role")
-  const { data: sessionRoleRow } = await supabase
+  // 1. Try authenticated session client directly (RLS "Users read own role")
+  const { data: sessionRoleRow, error: sessionErr } = await supabase
     .from("user_roles")
     .select("role")
     .eq("user_id", user.id)
@@ -38,19 +38,46 @@ export async function getCurrentSessionUser(): Promise<AuthenticatedContext | nu
 
   if (sessionRoleRow?.role) {
     resolvedRole = sessionRoleRow.role;
-  } else {
-    // 2. Fallback to service-role admin client if available
+  }
+
+  // 2. Try SECURITY DEFINER RPC `current_user_role()` (bypasses RLS/table grant quirks)
+  let rpcErrMessage: string | null = null;
+  if (!resolvedRole) {
+    const { data: rpcRole, error: rpcErr } = await supabase.rpc(
+      "current_user_role"
+    );
+    if (typeof rpcRole === "string" && rpcRole.length > 0) {
+      resolvedRole = rpcRole;
+    } else if (rpcErr) {
+      rpcErrMessage = rpcErr.message;
+    }
+  }
+
+  // 3. Fallback to service-role admin client if available
+  let adminErrMessage: string | null = null;
+  if (!resolvedRole) {
     const adminClient = createSupabaseAdminClient();
     if (adminClient) {
-      const { data: adminRoleRow } = await adminClient
+      const { data: adminRoleRow, error: adminErr } = await adminClient
         .from("user_roles")
         .select("role")
         .eq("user_id", user.id)
         .maybeSingle();
       if (adminRoleRow?.role) {
         resolvedRole = adminRoleRow.role;
+      } else if (adminErr) {
+        adminErrMessage = adminErr.message;
       }
     }
+  }
+
+  if (!resolvedRole) {
+    console.error("[KP666 role lookup returned null]", {
+      userId: user.id,
+      sessionErr: sessionErr?.message ?? null,
+      rpcErr: rpcErrMessage,
+      adminErr: adminErrMessage,
+    });
   }
 
   const role = normalizeRole(resolvedRole ?? "customer");

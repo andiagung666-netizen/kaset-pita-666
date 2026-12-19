@@ -133,25 +133,25 @@ export function SiteHeader() {
 
           <Link
             href="/new-arrivals"
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
+            className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
           >
             {t("newArrivals")}
           </Link>
           <Link
             href="/rare-finds"
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
+            className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
           >
             {t("rareFinds")}
           </Link>
           <Link
             href="/editorial"
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
+            className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
           >
             {t("editorial")}
           </Link>
           <Link
             href="/about"
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
+            className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:text-neon"
           >
             {t("about")}
           </Link>
