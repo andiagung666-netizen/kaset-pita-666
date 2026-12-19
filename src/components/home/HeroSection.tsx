@@ -12,7 +12,14 @@ const RetroCassetteCanvas = dynamic(
     import("@/components/three/RetroCassetteCanvas").then(
       (mod) => mod.RetroCassetteCanvas
     ),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[320px] w-full items-center justify-center bg-black/50 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:h-[400px]">
+        Loading 3D Tape Deck...
+      </div>
+    ),
+  }
 );
 
 export function HeroSection() {
